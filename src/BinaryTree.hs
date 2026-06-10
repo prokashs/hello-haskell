@@ -1,6 +1,5 @@
 module BinaryTree where
 
-import qualified Data.List as L
 
 data BTree a = Empty | Node a (BTree a) (BTree a) deriving (Show)
 data Side = LeftSide | RightSide deriving (Eq, Show)

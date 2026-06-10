@@ -6,7 +6,6 @@ module Chapter1
     , single
     ) where
 
-import Data.List (inits, tails)
 
 head' :: [a] -> a
 head' = foldr const (error "head of empty")
