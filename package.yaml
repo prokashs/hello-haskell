@@ -1,18 +1,29 @@
 name: hello-haskell
 version: 0.1.0.0
 
+# Global dependencies use a YAML Array (hyphens)
 dependencies:
-  - base >= 4.18 && < 5
+  - base >= 4.7 && < 5
+  - vector
+  - array
 
 library:
   source-dirs: src
-  dependencies:
-    - base >= 4.18 && < 5
-    - array
+  exposed-modules:
+    - Lib
+    - BinarySearchTree
+    - BinaryTree
+    - VectorSearch
 
 executables:
   hello-haskell-exe:
     main: Main.hs
+    source-dirs: app
+    dependencies:
+      - hello-haskell
+
+  run-tests:
+    main: RunTests.hs
     source-dirs: app
     dependencies:
       - hello-haskell

@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.37.0.
+-- This file has been generated from package.yaml by hpack version 0.38.1.
 --
 -- see: https://github.com/sol/hpack
 
@@ -10,21 +10,24 @@ build-type:     Simple
 
 library
   exposed-modules:
+      Lib
       BinarySearchTree
       BinaryTree
+      VectorSearch
+  other-modules:
+      BinarySearchFromIsabell
       Chapter1
       Chapter3
       Chapter4
-      Lib
       MathUtils
       TextUtils
-  other-modules:
       Paths_hello_haskell
   hs-source-dirs:
       src
   build-depends:
       array
-    , base >=4.18 && <5
+    , base >=4.7 && <5
+    , vector
   default-language: Haskell2010
 
 executable hello-haskell-exe
@@ -34,8 +37,24 @@ executable hello-haskell-exe
   hs-source-dirs:
       app
   build-depends:
-      base >=4.18 && <5
+      array
+    , base >=4.7 && <5
     , hello-haskell
+    , vector
+  default-language: Haskell2010
+
+executable run-tests
+  main-is: RunTests.hs
+  other-modules:
+      Main
+      Paths_hello_haskell
+  hs-source-dirs:
+      app
+  build-depends:
+      array
+    , base >=4.7 && <5
+    , hello-haskell
+    , vector
   default-language: Haskell2010
 
 test-suite hello-haskell-test
@@ -46,7 +65,9 @@ test-suite hello-haskell-test
   hs-source-dirs:
       test
   build-depends:
-      base >=4.18 && <5
+      array
+    , base >=4.7 && <5
     , hello-haskell
     , hspec
+    , vector
   default-language: Haskell2010
